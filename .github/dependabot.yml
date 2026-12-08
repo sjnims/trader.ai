@@ -1,0 +1,54 @@
+# Dependabot version updates. Security updates are switched on in the repo
+# settings; they reuse the commit-message settings below.
+version: 2
+
+updates:
+  # "npm" is the ecosystem name for pnpm too.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: America/New_York
+    # Only propose releases that have been out for a few days. pnpm itself
+    # rejects anything younger than one day (minimumReleaseAge), so a fresher
+    # bump would fail `pnpm install` in CI anyway.
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
+    # PR titles become squash commit subjects and must pass the pr-title check.
+    # Produces "chore(deps): bump ..." and "chore(deps-dev): bump ...".
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # One PR for all minor and patch bumps. main requires a branch to be up
+      # to date before merging, so many small PRs would each need a rebase.
+      # Major bumps stay out of the group and arrive as individual PRs.
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      # Follows the Node.js major in use (CI runs Node 26); bump it with Node.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  # Keeps the SHA pins in .github/workflows current, including the trailing
+  # "# vX.Y.Z" comments.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: America/New_York
+    cooldown:
+      default-days: 3
+    # Produces "ci(deps): bump ...".
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns: ["*"]
