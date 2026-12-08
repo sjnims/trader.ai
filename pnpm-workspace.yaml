@@ -1,3 +1,12 @@
 allowBuilds:
-  sharp: false
-  unrs-resolver: false
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+
+overrides:
+  # GHSA-67mh-4wv8-2f99: drizzle-kit's @esbuild-kit deps pin esbuild 0.18. Drop when drizzle-kit stops using @esbuild-kit.
+  "@esbuild-kit/core-utils>esbuild": ^0.25.12
+
+permissions:
+  "@tanstack/react-table":
+    skills: false

@@ -1,0 +1,12 @@
+# Ignore artifacts:
+build
+coverage
+
+# Ignore agent skills:
+.agents/skills
+.claude/skills
+.opencode/commands
+
+# Ignore generated files:
+pnpm-lock.yaml
+drizzle/meta
