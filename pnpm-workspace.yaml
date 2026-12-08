@@ -1,3 +1,7 @@
+# `pnpm add` writes exact versions, matching the pins in package.json.
+# Dependabot proposes the bumps.
+saveExact: true
+
 allowBuilds:
   esbuild: true
   sharp: true
