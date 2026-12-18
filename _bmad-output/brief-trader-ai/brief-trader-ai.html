@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>trader.ai Product Brief</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fbfaf7;
+        --surface: #ffffff;
+        --text: #1c1b19;
+        --muted: #55524c;
+        --line: #ddd8cd;
+        --accent: #0f5c4a;
+        --accent-soft: #e4f1ec;
+        --warn: #7a4a00;
+        --warn-soft: #fbefd6;
+        --no-soft: #f7e7e3;
+        --no: #8a2b1a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121413;
+          --surface: #1b1e1c;
+          --text: #ecebe7;
+          --muted: #b3b0a8;
+          --line: #33373a;
+          --accent: #6ad3b4;
+          --accent-soft: #17302a;
+          --warn: #f0c36d;
+          --warn-soft: #33280f;
+          --no-soft: #331c17;
+          --no: #f0a08f;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          1rem/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.15em;
+      }
+      a:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      .wrap {
+        max-width: 56rem;
+        margin: 0 auto;
+        padding: 0 1.25rem 4rem;
+      }
+      header.hero {
+        padding: 3rem 0 1.5rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .kicker {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.875rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: ui-serif, Georgia, "Times New Roman", serif;
+        line-height: 1.2;
+        text-wrap: balance;
+      }
+      h1 {
+        margin: 0.25rem 0 0.75rem;
+        font-size: clamp(2.25rem, 6vw, 3.5rem);
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        margin: 3rem 0 1rem;
+        font-size: 1.6rem;
+      }
+      h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1.1rem;
+      }
+      p {
+        margin: 0 0 1rem;
+      }
+      .lead {
+        max-width: 44rem;
+        font-size: 1.2rem;
+        line-height: 1.5;
+      }
+      .notice {
+        display: inline-block;
+        margin: 0 0 1rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: var(--warn-soft);
+        color: var(--warn);
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      nav.toc {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        margin: 0 -1.25rem;
+        padding: 0.6rem 1.25rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      nav.toc ul {
+        display: flex;
+        gap: 1.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      nav.toc a {
+        display: inline-block;
+        padding: 0.35rem 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+      nav.toc a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+      section {
+        scroll-margin-top: 3.5rem;
+      }
+      .grid {
+        display: grid;
+        gap: 1rem;
+      }
+      .cols-3 {
+        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      }
+      .cols-2 {
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      }
+      .card {
+        padding: 1.1rem 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .card p:last-child,
+      .card ul:last-child {
+        margin-bottom: 0;
+      }
+      .label {
+        margin: 0 0 0.4rem;
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      ol.path {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        gap: 0.75rem;
+        margin: 0 0 1rem;
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+      ol.path li {
+        position: relative;
+        padding: 1rem 1rem 1rem 3.25rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        counter-increment: step;
+      }
+      ol.path li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0.9rem;
+        top: 1rem;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+        line-height: 1.75rem;
+        text-align: center;
+      }
+      ol.path li.gate {
+        border-color: var(--accent);
+        border-width: 2px;
+      }
+      ol.path p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .caption {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .scroll {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+      }
+      table {
+        width: 100%;
+        min-width: 44rem;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+      th,
+      td {
+        padding: 0.7rem 0.85rem;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+      thead th {
+        color: var(--muted);
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      tbody tr:last-child th,
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      tbody th {
+        font-weight: 600;
+      }
+      tbody th span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 400;
+      }
+      tr.ours th,
+      tr.ours td {
+        background: var(--accent-soft);
+      }
+      td.no {
+        color: var(--no);
+      }
+      ul.plain {
+        margin: 0 0 1rem;
+        padding-left: 1.2rem;
+      }
+      ul.plain li {
+        margin-bottom: 0.4rem;
+      }
+      .callout {
+        margin: 1.25rem 0;
+        padding: 0.9rem 1.1rem;
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 0 8px 8px 0;
+      }
+      .callout p {
+        margin: 0;
+      }
+      ol.vision {
+        margin: 0 0 1rem;
+        padding-left: 1.4rem;
+      }
+      ol.vision li {
+        margin-bottom: 0.5rem;
+      }
+      footer {
+        margin-top: 3.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      footer ul {
+        padding-left: 1.2rem;
+      }
+      @media print {
+        nav.toc {
+          display: none;
+        }
+        .card,
+        ol.path li,
+        .scroll {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <p class="kicker">Product brief · Final · 18 December 2026</p>
+        <h1>trader.ai</h1>
+        <p class="notice">Planned. Nothing described here is built yet.</p>
+        <p class="lead">
+          An open-source tool that lets an individual research an investment
+          strategy with LLM agents, test it against history, and run it by rule.
+        </p>
+      </header>
+
+      <nav class="toc" aria-label="Sections">
+        <ul>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#different">What is different</a></li>
+          <li><a href="#who">Who it serves</a></li>
+          <li><a href="#success">Success</a></li>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#open">Open questions</a></li>
+        </ul>
+      </nav>
+
+      <main>
+        <section id="summary" aria-labelledby="summary-h">
+          <h2 id="summary-h">Executive summary</h2>
+          <div class="cols-3 grid">
+            <div class="card">
+              <p class="label">What it is</p>
+              <p>
+                The investor states an idea in plain language, or takes one an
+                agent proposes. Agents turn it into readable rules and backtest
+                them, and the strategy paper-trades. Only a strategy the
+                investor approves trades real money, and it runs as fixed rules
+                with no LLM involved.
+              </p>
+            </div>
+            <div class="card">
+              <p class="label">Why it exists</p>
+              <p>
+                An individual who wants to direct their own investments must
+                either hand the decisions to someone else or decide alone with
+                no disciplined process. A close open-source alternative,
+                QuantDinger, already covers the same path. trader.ai's checked
+                difference is that no setting switches off its two safeguards,
+                the approval gate and the ban on LLMs at execution. It also
+                commits to plain language over code, and to treating a backtest
+                as a claim, not proof.
+              </p>
+            </div>
+            <div class="card">
+              <p class="label">The first version</p>
+              <p>
+                It serves one investor who can self-host, trading US stocks and
+                ETFs through Alpaca once per trading day. It has worked when the
+                maintainer runs real money on a strategy they approved and can
+                explain, trader.ai shows plainly when live results leave the
+                expected range, the safeguards have never been broken, and
+                outside contributors have had changes merged. Returns are not a
+                success measure, because trader.ai cannot make a strategy
+                profitable.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="problem" aria-labelledby="problem-h">
+          <h2 id="problem-h">Problem</h2>
+          <p>
+            An individual who wants to direct their own investments has two
+            kinds of option, and neither gives them a process they own.
+          </p>
+          <div class="cols-2 grid">
+            <div class="card">
+              <h3>Hand the decisions to someone else</h3>
+              <ul class="plain">
+                <li>An advisor or fund manager who charges for choosing.</li>
+                <li>A robo-advisor whose model they cannot change.</li>
+                <li>A closed platform that keeps their strategies and data.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Decide alone</h3>
+              <p>Trading ad hoc, with no disciplined process.</p>
+            </div>
+          </div>
+          <p style="margin-top: 1rem">
+            In the maintainer's view, access to the US market is no longer the
+            gap: commission-free brokers and fractional shares provide it. The
+            gap is the kind of process a professional desk has: the means to
+            research a strategy, test it against history, and run it by rule.
+            Putting those means in an individual's hands is what trader.ai means
+            by democratizing the market.
+          </p>
+        </section>
+
+        <section id="solution" aria-labelledby="solution-h">
+          <h2 id="solution-h">Solution</h2>
+          <p>
+            trader.ai is an open-source web app in which LLM agents help an
+            individual invest as they see fit. Agents cannot write arbitrary
+            code, so the investor never writes code and can read every rule. A
+            strategy can hold a position for a day or longer.
+          </p>
+          <ol
+            class="path"
+            aria-label="How a strategy moves from an idea to live trading"
+          >
+            <li>
+              <h3>Idea</h3>
+              <p>
+                The investor's own idea in plain language, an agent's proposal,
+                or both.
+              </p>
+            </li>
+            <li>
+              <h3>Rules</h3>
+              <p>
+                Agents research it and write rules in a fixed, readable form:
+                conditions and actions in a set vocabulary.
+              </p>
+            </li>
+            <li>
+              <h3>Backtest</h3>
+              <p>Agents backtest the rules.</p>
+            </li>
+            <li>
+              <h3>Paper trading</h3>
+              <p>
+                The strategy paper-trades on Alpaca. A forward paper run must
+                come before approval.
+              </p>
+            </li>
+            <li class="gate">
+              <h3>Approval</h3>
+              <p>
+                The investor approves the exact rules. Any change sends the
+                strategy back to paper.
+              </p>
+            </li>
+            <li>
+              <h3>Live</h3>
+              <p>
+                The same deterministic rules trade live, with no LLM in the
+                execution path. The investor can stop a live strategy at any
+                time.
+              </p>
+            </li>
+          </ol>
+          <p class="caption">
+            How a strategy moves from an idea to live trading.
+          </p>
+
+          <div class="cols-2 grid">
+            <div class="card">
+              <p class="label">Safeguard 1</p>
+              <h3>Approval gate</h3>
+              <p>
+                A strategy trades only on Alpaca paper trading until the
+                investor approves it. A forward paper run must come first, and
+                approval covers the exact rules, so any change sends the
+                strategy back to paper.
+              </p>
+            </div>
+            <div class="card">
+              <p class="label">Safeguard 2</p>
+              <h3>No LLM at execution</h3>
+              <p>
+                Paper and live trading run the same deterministic rules, with no
+                LLM in the execution path.
+              </p>
+            </div>
+          </div>
+          <p class="caption" style="margin-top: 0.75rem">
+            Both safeguards build on project policy in the repository's
+            AGENTS.md.
+          </p>
+          <p>
+            Each person runs their own instance, on their own hardware or
+            hosting, and brings their own keys: for the LLM or LLMs they choose,
+            for Alpaca as broker, and for Alpha Vantage and Tiingo as
+            market-data sources. An instance reports no usage back to the
+            project.
+          </p>
+          <div class="callout">
+            <p>
+              trader.ai is a software tool, not financial advice, as its README
+              states. The investor is responsible for the strategies they
+              approve and every order placed through their account.
+            </p>
+          </div>
+        </section>
+
+        <section id="different" aria-labelledby="different-h">
+          <h2 id="different-h">What makes it different</h2>
+          <p>
+            A search for this brief on 2026-12-18 covered open-source projects,
+            hosted products and published studies, reading READMEs and pricing
+            pages but no source code. Of the four closest alternatives, none
+            combines all of trader.ai's properties, but the gap is narrow.
+          </p>
+          <div
+            class="scroll"
+            role="region"
+            aria-label="Comparison of alternatives"
+            tabindex="0"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Alternative</th>
+                  <th scope="col">Researches and backtests</th>
+                  <th scope="col">Approval before live</th>
+                  <th scope="col">LLM kept out of execution</th>
+                  <th scope="col">Self-hosted, own keys</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a href="https://github.com/OpenByteInc/QuantDinger"
+                      >QuantDinger</a
+                    >
+                    <span>Open source</span>
+                  </th>
+                  <td>Yes</td>
+                  <td class="no">None found; live trading on by default</td>
+                  <td class="no">No: optional AI filter on entries</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a href="https://github.com/HKUDS/Vibe-Trading"
+                      >Vibe-Trading</a
+                    >
+                    <span>Open source</span>
+                  </th>
+                  <td>Yes</td>
+                  <td>User-set mandate</td>
+                  <td class="no">No: the agent places orders</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a href="https://github.com/dukesky/allpath-trading-agent"
+                      >AllPath</a
+                    >
+                    <span>Open source</span>
+                  </th>
+                  <td class="no">No</td>
+                  <td>Per order</td>
+                  <td>Partly: for some rules only</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a href="https://nexustrade.io/pricing">NexusTrade</a>
+                    <span>Hosted</span>
+                  </th>
+                  <td>Yes</td>
+                  <td>Review step before live trades</td>
+                  <td>Not confirmed</td>
+                  <td class="no">No</td>
+                </tr>
+                <tr class="ours">
+                  <th scope="row">
+                    trader.ai
+                    <span>As planned</span>
+                  </th>
+                  <td>Yes</td>
+                  <td>Required, per strategy</td>
+                  <td>Yes, always</td>
+                  <td>Yes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top: 1rem">
+            QuantDinger is the closest, and already runs the same path with
+            Alpaca among its brokers. trader.ai makes three commitments, of
+            which the search compared only the first.
+          </p>
+          <div class="cols-3 grid">
+            <div class="card">
+              <p class="label">Compared</p>
+              <h3>Safeguards, not settings</h3>
+              <p>Neither safeguard has a setting that switches it off.</p>
+            </div>
+            <div class="card">
+              <p class="label">Not compared</p>
+              <h3>Plain language first</h3>
+              <p>The investor never writes code, and can read every rule.</p>
+            </div>
+            <div class="card">
+              <p class="label">Not compared</p>
+              <h3>Honest about the evidence</h3>
+              <p>
+                trader.ai treats a backtest as a claim, not proof. It shows why
+                a backtest may mislead, and gives the investor a forward paper
+                record to judge before approving.
+              </p>
+            </div>
+          </div>
+          <div class="callout">
+            <p>
+              This edge is a stance, not a moat: any of these projects could
+              adopt it.
+            </p>
+          </div>
+          <p>
+            The evidence argues against overclaiming.
+            <a href="https://arxiv.org/abs/2510.02209">StockBench</a> found that
+            most LLM agents failed to beat buy-and-hold, and
+            <a href="https://arxiv.org/abs/2505.07078">FINSABER</a> found that
+            reported LLM advantages shrink over longer periods and more stocks.
+            Both test an LLM that decides trades, which trader.ai keeps out of
+            execution. The search found no study of LLM-researched rules that
+            run deterministically, so trader.ai's approach is unproven, not
+            disproven.
+          </p>
+        </section>
+
+        <section id="who" aria-labelledby="who-h">
+          <h2 id="who-h">Who it serves</h2>
+          <p>
+            The first version serves an investor who can self-host: someone who
+            wants control of their own investments and can run a web app with a
+            database and manage API keys. The maintainer is the first, and
+            invests today through a robo-advisor. For this investor, success is
+            real money running on a strategy they approved and can explain.
+          </p>
+        </section>
+
+        <section id="success" aria-labelledby="success-h">
+          <h2 id="success-h">Success criteria</h2>
+          <p>
+            The maintainer intends a serious open-source project, not a personal
+            tool. It has worked when all four hold.
+          </p>
+          <div class="cols-2 grid">
+            <div class="card">
+              <h3>Control</h3>
+              <p>
+                The maintainer moves cash out of the robo-advisor, runs it on a
+                strategy they approved, and can explain every order it places.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Honest reporting</h3>
+              <p>
+                trader.ai records the range of results the investor expects at
+                approval, and shows plainly when live results leave it.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Safety</h3>
+              <p>
+                On the maintainer's instance, no unapproved strategy ever places
+                a live order and no LLM sits in a strategy's execution path. The
+                project's own tests check both safeguards.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Adoption</h3>
+              <p>
+                People other than the maintainer have changes merged. Instances
+                report no usage, so this is the visible measure.
+              </p>
+            </div>
+          </div>
+          <div class="callout">
+            <p>
+              Investment returns are not a success criterion. trader.ai aims to
+              make research disciplined and execution faithful; it cannot make a
+              strategy profitable.
+            </p>
+          </div>
+        </section>
+
+        <section id="scope" aria-labelledby="scope-h">
+          <h2 id="scope-h">Scope</h2>
+          <div class="cols-2 grid">
+            <div class="card">
+              <p class="label">In the first version</p>
+              <p>The whole path above, for one investor:</p>
+              <ul class="plain">
+                <li>It trades US stocks and ETFs only, through Alpaca.</li>
+                <li>
+                  A strategy acts once per trading day: it evaluates its rules
+                  and places any orders once.
+                </li>
+                <li>
+                  It shows why a backtest may mislead, and records and reports
+                  the investor's expected range.
+                </li>
+                <li>
+                  One investor runs each instance, with their own Alpaca
+                  account.
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <p class="label">Outside the first version</p>
+              <ul class="plain">
+                <li>Intraday trading.</li>
+                <li>Options and crypto.</li>
+                <li>Brokers other than Alpaca.</li>
+                <li>Several investors on one instance.</li>
+                <li>Managing a portfolio the investor already holds.</li>
+                <li>Sharing strategies between people.</li>
+                <li>A service hosted by the project.</li>
+              </ul>
+            </div>
+          </div>
+          <p style="margin-top: 1rem">
+            Today the repository is an early scaffold with sign-in and a home
+            page, and no trading, research or backtesting feature is built.
+          </p>
+        </section>
+
+        <section id="vision" aria-labelledby="vision-h">
+          <h2 id="vision-h">Vision</h2>
+          <p>If the first version works, trader.ai grows in this order:</p>
+          <ol class="vision">
+            <li><strong>Wider reach:</strong> more markets and brokers.</li>
+            <li>
+              <strong>Shared strategies:</strong> people publish strategies with
+              the evidence behind them.
+            </li>
+            <li>
+              <strong>Public evidence:</strong> instances can opt in to publish
+              how far live results fell from backtests, starting to build the
+              evidence the search found missing.
+            </li>
+          </ol>
+          <p>
+            The longer aim is that any individual investor can use trader.ai,
+            not only one who can self-host.
+          </p>
+        </section>
+
+        <section id="open" aria-labelledby="open-h">
+          <h2 id="open-h">Open questions</h2>
+          <p>
+            The maintainer owns each of these, to revisit when the requirements
+            are written.
+          </p>
+          <ul class="plain">
+            <li>How many outside contributors make adoption real.</li>
+            <li>
+              How long a paper run lasts, what the expected range measures and
+              over what period, whether leaving it pauses the strategy, and
+              whether several strategies can run live at once.
+            </li>
+            <li>
+              How an investor who cannot self-host would use trader.ai. A hosted
+              service would have the project operating other people's real-money
+              trading.
+            </li>
+            <li>
+              Not confirmed by the search: whether QuantDinger's AI writes
+              strategies or only assists, and whether NexusTrade keeps the LLM
+              out of execution.
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          This page is a view of the brief. The record behind it is
+          <a href="brief-trader-ai.md">brief-trader-ai.md</a>.
+        </p>
+        <p>Sources read for the brief:</p>
+        <ul>
+          <li>The repository's AGENTS.md and README.md.</li>
+          <li>
+            <a href="https://github.com/OpenByteInc/QuantDinger">QuantDinger</a
+            >, <a href="https://github.com/HKUDS/Vibe-Trading">Vibe-Trading</a>,
+            <a href="https://github.com/dukesky/allpath-trading-agent"
+              >AllPath</a
+            >
+            and <a href="https://nexustrade.io/pricing">NexusTrade</a>.
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2510.02209">StockBench</a> and
+            <a href="https://arxiv.org/abs/2505.07078">FINSABER</a>.
+          </li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>
